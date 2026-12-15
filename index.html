@@ -130,6 +130,7 @@ background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-radius:24px 2
 .ctl{display:flex;align-items:center;gap:.2rem}
 .ctl button{width:40px;height:40px;border-radius:50%;font-size:1.1rem}
 .ctl .pp{background:var(--ink);color:#fff}
+@media(max-width:760px){.row #msgFlor{flex:1 1 100%;max-width:none;margin:0;min-height:0;font-size:1.3rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -334,6 +335,10 @@ cards.forEach((c,i)=>c.onclick=()=>{
   fcur=i;fa.src=fl[i].src;fa.play().catch(()=>{});
   cards.forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('listen',k===i)});
   const m=$('#msgFlor');m.classList.remove('idle','show');void m.offsetWidth;m.textContent=fl[i].msg;m.classList.add('show');
+  if(matchMedia('(max-width:760px)').matches){
+    c.after(m);
+    m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+  }else{const s=c.closest('section');if(m.parentElement!==s)s.appendChild(m)}
 });
 
 /* ===== Atardecer: estrellas ===== */
