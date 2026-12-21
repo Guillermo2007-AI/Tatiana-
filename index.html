@@ -48,14 +48,25 @@ background:radial-gradient(ellipse at 50% 0,#6b5aa8,#2a2760 70%);transition:opac
 @keyframes sh{0%{transform:translate(0,0) rotate(25deg);opacity:1}25%,100%{transform:translate(110vw,50vh) rotate(25deg);opacity:0}}
 
 /* Inicio */
-#hero{min-height:92vh;display:grid;place-content:center;background:linear-gradient(170deg,var(--lila2),var(--cel) 80%)}
-#hero h1{font-size:clamp(4rem,18vw,8rem)}
+#hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;justify-content:center;align-items:flex-start;padding:15vh 1.25rem 0;background:linear-gradient(#bfe3f7 0,#d5d3f8 28%,#efc9e8 52%,#ffcfb8 76%,#ffb98f 100%)}
+.hero-text{position:relative;z-index:3;text-align:center}
+.sun-wrap{position:absolute;left:50%;bottom:8vh;width:min(78vw,380px);aspect-ratio:1;transform:translateX(-50%);z-index:1}
+.sun2{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff1c9,#ffc477 45%,#ff9a76 75%,#f27ca0);box-shadow:0 0 50px 18px rgba(255,170,120,.55),0 0 120px 50px rgba(255,150,160,.35);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.05);box-shadow:0 0 70px 26px rgba(255,170,120,.65),0 0 150px 70px rgba(255,150,160,.4)}}
+.rays{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(255,226,180,.6) 0 3deg,transparent 3deg 15deg);-webkit-mask:radial-gradient(circle,transparent 29%,#000 33%,transparent 72%);mask:radial-gradient(circle,transparent 29%,#000 33%,transparent 72%);animation:spin 90s linear infinite}
+.cloud{position:absolute;left:0;height:30px;border-radius:40px;background:rgba(255,255,255,.75);z-index:2;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:44%;height:150%;left:16%;top:-70%}
+.cloud::after{width:34%;height:120%;left:50%;top:-45%}
+@keyframes drift{from{transform:translateX(-40vw)}to{transform:translateX(125vw)}}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:26vh;z-index:2}
+#hero h1{font-size:clamp(4rem,18vw,8rem);color:var(--ink)}
 #hero p{margin:1rem auto 0;max-width:34ch;line-height:1.6}
 .petal{position:fixed;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:var(--rosa);opacity:.8;pointer-events:none;z-index:5;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
 
 /* Canciones */
-#canciones{background:linear-gradient(var(--cel),var(--cel2))}
+#canciones{background:linear-gradient(#a38ae0 0,var(--cel) 16%,var(--cel2))}
 #plBox{max-width:520px;margin:1.6rem auto 0}
 #pl{list-style:none;padding:0}
 #pl li{margin:.55rem 0}
@@ -93,10 +104,18 @@ background:radial-gradient(ellipse at 50% 0,#6b5aa8,#2a2760 70%);transition:opac
 .card p{font-size:.9rem;opacity:.8}
 
 /* Atardecer */
-.sunset{background:linear-gradient(#ffe6bd 0,#ffc79c 16%,#f89a8e 34%,#df6f9a 54%,#a85aa6 76%,#5c4492 100%)}
-.sunset section{background:none}
-.sun{position:absolute;top:2.5rem;left:50%;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(#fff3c4,#ffd27a 60%,rgba(255,210,122,0) 72%);opacity:.9}
-#atardecer h2{margin-top:8rem}
+.sunset{position:relative;background:linear-gradient(#ffe6bd 0,#f7bfd0 8%,#c9a0e6 22%,#7d6cc9 42%,#3f3585 65%,#262366 100%)}
+.sunset>i.tw{z-index:0}
+.sunset section{background:none;position:relative;z-index:1}
+.moon2{position:absolute;left:50%;top:0;width:130px;height:130px;margin-left:-65px;pointer-events:none}
+.moon2::before{content:"";position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,rgba(255,244,207,.5),rgba(255,244,207,0) 60%)}
+.moon2 i{position:absolute;inset:0;border-radius:50%;box-shadow:inset -26px -8px 0 0 #fff4cf;transform:rotate(-18deg);filter:drop-shadow(0 0 10px rgba(255,244,207,.9))}
+.mcl{position:absolute;left:0;height:20px;border-radius:30px;background:rgba(255,255,255,.3);filter:blur(3px);animation:drift2 45s linear infinite;pointer-events:none}
+@keyframes drift2{from{transform:translateX(-45vw)}to{transform:translateX(110vw)}}
+.sh{position:absolute;width:90px;height:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;animation:sh2 9s infinite;pointer-events:none}
+@keyframes sh2{0%{transform:translate(0,0) rotate(28deg);opacity:1}14%,100%{transform:translate(260px,140px) rotate(28deg);opacity:0}}
+#atardecer{overflow:hidden}
+#atardecer h2{margin-top:0}
 .sky{position:relative;height:300px;max-width:520px;margin:1rem auto 0}
 .st{position:absolute;font-size:1.7rem;color:#fff;text-shadow:0 0 14px #fff,0 0 4px #c2557f;animation:tw 3s infinite;padding:8px}
 #starMsg{min-height:3.4rem;color:#fff;text-shadow:0 1px 8px rgba(120,40,90,.5);font-family:var(--serif);font-style:italic;font-size:1.6rem;max-width:30ch;margin:1rem auto 0}
@@ -153,15 +172,20 @@ background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-radius:24px 2
   <div class="moon"></div><div class="shoot"></div>
   <div>
     <h1>Hecho para ti</h1>
-    <p>Toca para entrar. Tiene música.</p>
+    <p>Ponte cómoda y sube el volumen. Esto lo hice pensando en ti.</p>
     <button class="btn" id="enter">Entrar</button>
   </div>
 </div>
 
 <main>
 <section id="hero">
-  <div><h1>Para ti</h1>
-  <p>Hice esto para ti con algunas cosas que recuerdo que te gustan. Algunas son de la lista que me dijiste. Desliza y podrás ver todo lo que te preparé.</p></div>
+  <i class="cloud" style="top:20%;width:130px;animation-duration:70s"></i>
+  <i class="cloud" style="top:36%;width:180px;animation-duration:95s;animation-delay:-40s"></i>
+  <i class="cloud" style="top:12%;width:100px;animation-duration:80s;animation-delay:-15s"></i>
+  <div class="sun-wrap" aria-hidden="true"><div class="rays"></div><div class="sun2"></div></div>
+  <div class="hero-text"><h1>Para ti</h1>
+  <p>Me acordé de lo que me contaste que te gusta y lo junté todo aquí. Ve con calma, que me tomó un buen rato prepararlo.</p></div>
+  <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C200 60 380 150 600 100S1000 140 1200 90C1320 62 1400 90 1440 100V220H0Z" fill="#c4b0ee"/><path d="M0 170C240 110 420 190 680 150S1120 190 1440 140V220H0Z" fill="#a38ae0"/></svg>
 </section>
 
 <section id="canciones">
@@ -176,7 +200,7 @@ background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-radius:24px 2
 
 <section id="flores">
   <h2>Tus flores favoritas</h2>
-  <p class="sub">Toca una de las tres flores para escuchar un mensaje para ti. Puedes escuchar las tres.</p>
+  <p class="sub">Elige una flor y tócala. Cada una guarda algo que quería decirte. Escucha las tres con calma.</p>
   <div class="row">
     <button class="card" data-i="0"><div class="ph">
       <svg viewBox="0 0 110 130"><path d="M55 70v55" stroke="#8fc4a8" stroke-width="5" stroke-linecap="round"/><path d="M55 100c-20-4-26-14-26-24M55 108c18-4 24-12 24-20" stroke="#8fc4a8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M33 22c-4 30 8 50 22 50s26-20 22-50c-8 8-14 8-22 0-8 8-14 8-22 0z" fill="#e9a6cf"/><path d="M55 22c-6 14-6 34 0 50 6-16 6-36 0-50z" fill="#f4c7e0"/></svg>
@@ -195,11 +219,10 @@ background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-radius:24px 2
 </section>
 
 <div class="sunset">
-  <div class="sun"></div>
-  <section id="atardecer">
-    <h2>Atardeceres y estrellas</h2>
-    <p class="sub">Tus momentos favoritos del día. Toca las estrellas.</p>
-    <div class="sky" id="sky"></div>
+    <section id="atardecer">
+    <h2>Bajo la luna</h2>
+    <p class="sub">Sé que mirar las estrellas es de tus cosas favoritas. Toca cada una, en cada estrella escondí algo.</p>
+    <div class="sky" id="sky"><div class="moon2" aria-hidden="true"><i></i></div><i class="mcl" style="top:34px;width:150px"></i><i class="mcl" style="top:78px;width:110px;animation-delay:-20s"></i><i class="sh" style="top:6%;left:8%;animation-delay:2s"></i><i class="sh" style="top:34%;left:58%;animation-delay:6s"></i></div>
     <div id="starMsg" aria-live="polite">Toca una estrella</div>
   </section>
 
@@ -342,12 +365,19 @@ cards.forEach((c,i)=>c.onclick=()=>{
 });
 
 /* ===== Atardecer: estrellas ===== */
-const msgs=["Me gusta cómo ves las cosas bonitas.","Contigo hasta los atardeceres se ven mejor.","Gracias por existir.","Quiero verte sonreír más seguido.","Un día vemos las estrellas juntos.","Eres de mis personas favoritas.","Cada vez que miro las estrellas, pienso en ti."];
-[[12,18],[70,10],[38,38],[82,48],[18,62],[58,72],[90,86]].forEach((p,i)=>{
+const msgs=["Cuídate mucho, come bien y duerme temprano. Aunque no esté ahí, estoy pendiente de ti.","Si un día te pesa todo, escríbeme a la hora que sea. Sabes que siempre estaré para ti.","Gracias por dejarme quererte aunque sea a la distancia.","Ojalá pronto me toque verte y no solo escribirte."];
+[[10,38],[80,30],[28,74],[72,82]].forEach((p,i)=>{
   const b=document.createElement('button');b.className='st';b.textContent='★';
   b.style.left=p[0]+'%';b.style.top=p[1]+'%';b.style.animationDelay=i*.4+'s';b.setAttribute('aria-label','Estrella '+(i+1));
   b.onclick=()=>{$('#starMsg').textContent=msgs[i]};$('#sky').appendChild(b);
 });
+
+/* estrellitas de fondo en la noche */
+for(let i=0;i<45;i++){
+  const s=document.createElement('i');s.className='tw';
+  s.style.left=Math.random()*100+'%';s.style.top=(30+Math.random()*70)+'%';s.style.animationDelay=Math.random()*3+'s';
+  $('.sunset').appendChild(s);
+}
 
 /* ===== Carta + Setia Menunggu (0:00 a 0:20 en bucle) ===== */
 $('#env').onclick=()=>{
